@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // 构建并加载两个镜像；先停在 Boot_EnterApp，之后可单步观察切栈和跳转。
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32: Bootloader 到 App 跳转验证",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: 编译 Bootloader 和 App (Build)",
+            "deviceName": "STM32F103C8",
+            "deviceCore": "Cortex-M3",
+            "runEntry": "Boot_EnterApp",
+            "imagesAndSymbols": [
+                {
+                    // 引导程序：Flash 起点为 0x08000000。
+                    "imageFileName": "${workspaceFolder}/build/Debug/cycling_boot.elf"
+                },
+                {
+                    // 应用程序：Flash 起点为 0x08004000。
+                    "imageFileName": "${workspaceFolder}/build/Debug/cycling_app.elf"
+                }
+            ]
+        }
+    ]
+}

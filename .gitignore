@@ -1,0 +1,7 @@
+# 工作区级设置包含本机绝对路径。
+/.vscode/settings.json
+
+# 本地机密配置，不纳入版本记录。
+config_secret.h
+.env
+.env.*
