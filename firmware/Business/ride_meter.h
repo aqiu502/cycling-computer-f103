@@ -3,10 +3,10 @@
 
 #include <stdint.h>
 
-// 轮速计算结果。 仅当 valid 为 1 时，speed_cm_s 才是有效速度。
+// 轮速计算结果。仅当 valid 为 1 时，speed_km_h 才是有效速度。
 typedef struct
 {
-    uint32_t speed_cm_s; // 厘米/秒，小数部分向下取整。
+    float speed_km_h;    // 千米/小时，保留小数。
     uint8_t valid;       // 1 为有效，0 为输入或结果无效。
 } RideSpeedResult;
 

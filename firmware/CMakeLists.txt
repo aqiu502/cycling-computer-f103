@@ -41,9 +41,7 @@ set(PLATFORM_DIR "${FIRMWARE_DIR}/Platform/STM32F103")
 
 # 两个固件目标共用的头文件搜索目录
 set(COMMON_INCLUDE_DIRS
-    "${FIRMWARE_DIR}/Interfaces"
     "${PLATFORM_DIR}"
-    "${FIRMWARE_DIR}/Common"
     "${PLATFORM_DIR}/Start"
     "${PLATFORM_DIR}/Library"
 )
@@ -129,12 +127,14 @@ add_firmware_image(
     "${FIRMWARE_DIR}/App/main.c"
     "Platform/STM32F103/Linker/cycling_app.ld"
     "${FIRMWARE_DIR}/App"
-    "${FIRMWARE_DIR}/Devices"
+    "${FIRMWARE_DIR}/Business"
 )
 
 # 轮速换算属于应用业务，仅加入 App 目标。
 target_sources(cycling_app PRIVATE
-    "${FIRMWARE_DIR}/Common/ride_meter.c"
+    "${FIRMWARE_DIR}/Business/ride_meter.c"
+    "${FIRMWARE_DIR}/Business/wheel_meter.c"
+    "${PLATFORM_DIR}/timebase.c"
     "${PLATFORM_DIR}/pulse_capture.c"
     "${PLATFORM_DIR}/Library/stm32f10x_gpio.c"
     "${PLATFORM_DIR}/Library/stm32f10x_rcc.c"
