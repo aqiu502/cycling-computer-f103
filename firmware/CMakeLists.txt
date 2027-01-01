@@ -132,6 +132,14 @@ add_firmware_image(
     "${FIRMWARE_DIR}/Devices"
 )
 
+# 轮速换算属于应用业务，仅加入 App 目标。
+target_sources(cycling_app PRIVATE
+    "${FIRMWARE_DIR}/Common/ride_meter.c"
+    "${PLATFORM_DIR}/pulse_capture.c"
+    "${PLATFORM_DIR}/Library/stm32f10x_gpio.c"
+    "${PLATFORM_DIR}/Library/stm32f10x_rcc.c"
+    "${PLATFORM_DIR}/Library/stm32f10x_tim.c"
+)
 # 应用向量表位于 Flash 起点之后 16 KiB
 target_compile_definitions(cycling_app PRIVATE
     VECT_TAB_OFFSET=0x4000

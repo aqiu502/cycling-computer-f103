@@ -1,6 +1,6 @@
 # Step 2.2：STM32F103C8T6 引脚、DMA、NVIC 与存储预算总表
 
-> 返回项目总控：[00_项目总控规划.md](../../00_项目总控规划.md) ｜ 上游需求：[01_SRS_需求规格说明书.md](../01_需求与边界/01_SRS_需求规格说明书.md)
+> 返回项目总控：[项目总控规划](../../AGENTS.md) ｜ 上游需求：[01_SRS_需求规格说明书.md](../01_需求与边界/01_SRS_需求规格说明书.md)
 > **核验依据**：[ST 数据手册 DS5319](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf) 的 48 脚封装引脚表、[参考手册 RM0008](https://www.st.com/resource/en/reference_manual/cd00171190.pdf) 的 DMA1 请求映射和定时器章节。以下是设计分配，非实测占用；线序见 [Step 2.3](03_硬件接线与供电安全规范.md)。
 
 ---

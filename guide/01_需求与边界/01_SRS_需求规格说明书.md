@@ -1,8 +1,8 @@
 # Step 1：需求规格说明书（SRS）与范围边界冻结
 
-> 返回项目总控：[00_项目总控规划.md](../../00_项目总控规划.md) ｜ 开源对标基线：[ESP32 Bike Computer](https://github.com/Miloszxx/ESP32-Bike-Computer)（骑行记录、无线导出）、[OpenBikeSensor](https://github.com/openbikesensor/OpenBikeSensorFirmware)（带位置的事件记录）
+> 返回项目总控：[项目总控规划](../../AGENTS.md) ｜ 开源对标基线：[ESP32 Bike Computer](https://github.com/Miloszxx/ESP32-Bike-Computer)（骑行记录、无线导出）、[OpenBikeSensor](https://github.com/openbikesensor/OpenBikeSensorFirmware)（带位置的事件记录）
 >
-> **阶段目标**：本需求规格说明书（Software Requirements Specification，SRS）把“出发 → 骑行 → 停车 → 保存 → 复盘 → 升级”拆成可逐项验收的需求。以[项目总控](../../00_项目总控规划.md)确定的 **7 项必做**为范围，统一设备端与电脑端的统计口径。
+> **阶段目标**：本需求规格说明书（Software Requirements Specification，SRS）把“出发 → 骑行 → 停车 → 保存 → 复盘 → 升级”拆成可逐项验收的需求。以[项目总控](../../AGENTS.md)确定的 **7 项必做**为范围，统一设备端与电脑端的统计口径。
 >
 > **指标口径**：下列采样率、判停时间、误差与压测次数是首版设计目标，尚未实测。器件型号与容量在 Step 2 对照实物和数据手册核验，记录格式与接口在 Step 3 定稿，实测值及偏差在 Step 7 登记。调整目标须保留理由和原始测量记录。
 
