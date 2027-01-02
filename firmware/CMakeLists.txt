@@ -104,11 +104,11 @@ function(add_firmware_image target main_source linker_script)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND "${CMAKE_SIZE}" "$<TARGET_FILE:${target}>"
         COMMAND "${CMAKE_OBJCOPY}" -O ihex
-                "$<TARGET_FILE:${target}>"
-                "${CMAKE_CURRENT_BINARY_DIR}/${target}.hex"
+        "$<TARGET_FILE:${target}>"
+        "${CMAKE_CURRENT_BINARY_DIR}/${target}.hex"
         COMMAND "${CMAKE_OBJCOPY}" -O binary
-                "$<TARGET_FILE:${target}>"
-                "${CMAKE_CURRENT_BINARY_DIR}/${target}.bin"
+        "$<TARGET_FILE:${target}>"
+        "${CMAKE_CURRENT_BINARY_DIR}/${target}.bin"
         VERBATIM
     )
 endfunction()
@@ -132,13 +132,14 @@ add_firmware_image(
 
 # 轮速换算属于应用业务，仅加入 App 目标。
 target_sources(cycling_app PRIVATE
-    "${FIRMWARE_DIR}/Business/ride_meter.c"
     "${FIRMWARE_DIR}/Business/wheel_meter.c"
+    "${FIRMWARE_DIR}/Business/cadence_meter.c"
     "${PLATFORM_DIR}/timebase.c"
     "${PLATFORM_DIR}/pulse_capture.c"
     "${PLATFORM_DIR}/Library/stm32f10x_gpio.c"
     "${PLATFORM_DIR}/Library/stm32f10x_rcc.c"
     "${PLATFORM_DIR}/Library/stm32f10x_tim.c"
+    "${PLATFORM_DIR}/Library/misc.c" # NVIC 等内核外设配置
 )
 # 应用向量表位于 Flash 起点之后 16 KiB
 target_compile_definitions(cycling_app PRIVATE

@@ -1,5 +1,4 @@
 #include "wheel_meter.h"
-#include "ride_meter.h"
 
 // 台架消抖试验值：20 格 × 100 微秒/格 = 2 毫秒。
 #define WHEEL_DEBOUNCE_TICKS (20U)
@@ -37,6 +36,32 @@ uint64_t wheel_distance_mm = 0U;
 
 // 台架观察用的最高有效速度，单位：千米/小时。
 volatile float wheel_max_speed_km_h = 0.0f;
+
+/**
+ * @brief 根据轮胎周长和周期计算车轮速度。
+ * @param circumference_mm 轮胎周长，单位：毫米。
+ * @param period_us 车轮周期，单位：微秒。
+ * @return 速度结果，输入无效或超出范围时 valid 为 0。
+ */
+RideSpeedResult RideMeter_CalculateSpeed(uint32_t circumference_mm, uint32_t period_us)
+{
+    RideSpeedResult result = {0.0f, 0U}; // 默认无效，异常输入直接返回。
+    if ((circumference_mm == 0U) || (period_us == 0U))
+    {
+        return result; // 周长不能为零，周期也不能作为零除数。
+    }
+
+    // 保留原有速度范围检查，先转为 64 位避免乘法提前溢出。
+    uint64_t speed = ((uint64_t)circumference_mm * 100000U) / period_us;
+    if (speed > UINT32_MAX)
+    {
+        return result; // 沿用原有以厘米/秒计的 32 位范围限制。
+    }
+    // 周长单位为毫米、周期单位为微秒：换算为千米/小时乘以 3600。
+    result.speed_km_h = ((float)circumference_mm * 3600.0f) / (float)period_us;
+    result.valid = 1U;
+    return result;
+}
 
 /**
  * @brief 检查上次有效车轮信号是否已经超时。

@@ -12,18 +12,42 @@ typedef enum {
 typedef struct {
   PulseChannel channel;   // 记录来自车轮还是曲柄通道。
   uint16_t capture_ticks; // 边沿发生时锁存的 TIM2 计数值。
-  uint64_t observed_ms;   // 中断处理时读取的单调时间，单位：毫秒。
+  uint32_t observed_ms;   // 中断处理时读取的单调时间，单位：毫秒。
+  uint32_t sequence;      // 捕获序号，在尝试入队前分配。
 } PulseCaptureRecord;
+
+
+
 
 /**
  * @brief 初始化轮速脉冲采集硬件。
  */
 void PulseCapture_Init(void);
 
+
+
 /**
- * @brief 尝试读取一次车轮通道的捕获值。
- * @param capture_ticks 用来接收捕获值的变量地址。
- * @return 1 表示读到新值；0 表示没有新值或参数无效。
+ * @brief 启用 TIM2 通道 1 的捕获中断。
+ * @note 调用前应先初始化脉冲采集和毫秒计时。
  */
-uint8_t PulseCapture_TryReadWheel(uint16_t *capture_ticks);
+void PulseCapture_EnableInterrupt(void);
+
+
+
+
+
+
+
+
+
+
+/**
+ * @brief 尝试从捕获队列取出一条记录。
+ * @param record 用于接收记录的变量地址。
+ * @return 1 表示取出成功；0 表示队列为空或接收地址无效。
+ * @note 当前约定只有主循环调用此函数。
+ */
+uint8_t PulseCapture_Pop(PulseCaptureRecord *record);
+
+
 #endif

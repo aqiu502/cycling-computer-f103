@@ -1,0 +1,14 @@
+# 以 LLVM 格式为基础。
+BasedOnStyle: LLVM
+
+# 函数、控制语句等的大括号从下一行开始。
+BreakBeforeBraces: Allman
+
+# 即使函数很短，也将函数体展开到多行。
+AllowShortFunctionsOnASingleLine: None
+
+# 最多保留连续 5 个空行。
+MaxEmptyLinesToKeep: 5
+
+# 保留代码块开头已有的空行。
+KeepEmptyLinesAtTheStartOfBlocks: true
